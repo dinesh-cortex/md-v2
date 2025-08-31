@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
 import { 
   ArrowLeft, 
   Upload, 
@@ -16,7 +17,14 @@ import {
   AlertCircle,
   CheckCircle,
   Users,
-  Target
+  Target,
+  Package,
+  Clipboard,
+  PlayCircle,
+  FileCheck,
+  Clock,
+  Eye,
+  Loader2
 } from "lucide-react";
 
 export default function Checklist() {
@@ -25,7 +33,355 @@ export default function Checklist() {
   const [file, setFile] = useState<File | null>(null);
   const [functionalCategory, setFunctionalCategory] = useState("");
   const [targetAudience, setTargetAudience] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generationProgress, setGenerationProgress] = useState(0);
+  const [checklistData, setChecklistData] = useState<any>(null);
+
+  // Real-time generation as user types
+  useEffect(() => {
+    if ((inputMethod === 'manual' && functionalCategory.trim() && targetAudience.trim()) || 
+        (inputMethod === 'upload' && file)) {
+      generateOutline();
+    } else {
+      setChecklistData(null);
+    }
+  }, [functionalCategory, targetAudience, file, inputMethod]);
+
+  const generateOutline = async () => {
+    setIsGenerating(true);
+    setGenerationProgress(0);
+
+    // Simulate real-time generation with progress
+    const progressInterval = setInterval(() => {
+      setGenerationProgress(prev => {
+        if (prev >= 90) {
+          clearInterval(progressInterval);
+          return 90;
+        }
+        return prev + 10;
+      });
+    }, 200);
+
+    // Simulate processing time
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    clearInterval(progressInterval);
+    setGenerationProgress(100);
+
+    // Generate realistic checklist based on input
+    const generatedData = generateRealisticChecklist();
+    setChecklistData(generatedData);
+    setIsGenerating(false);
+  };
+
+  const generateRealisticChecklist = () => {
+    const isUpload = inputMethod === 'upload';
+    const category = functionalCategory.toLowerCase();
+    
+    // Generate context-aware content
+    let title, description, sections;
+    
+    if (isUpload) {
+      title = `Checklist from ${file?.name}`;
+      description = `Generated from uploaded document: ${file?.name}`;
+    } else {
+      title = `${functionalCategory} Procedure Checklist`;
+      description = `Customized for ${targetAudience} - ${functionalCategory}`;
+    }
+
+    // Generate realistic sections based on input
+    if (category.includes('surgery') || category.includes('surgical')) {
+      sections = generateSurgicalSections();
+    } else if (category.includes('emergency') || category.includes('trauma')) {
+      sections = generateEmergencySections();
+    } else if (category.includes('wound') || category.includes('dressing')) {
+      sections = generateWoundCareSections();
+    } else {
+      sections = generateGeneralSections();
+    }
+
+    return { title, description, sections };
+  };
+
+  const generateSurgicalSections = () => [
+    {
+      id: 'equipment',
+      title: 'Surgical Equipment',
+      iconName: 'Package',
+      color: 'text-primary',
+      bgColor: 'bg-primary/10',
+      description: 'Sterile instruments and surgical supplies',
+      items: [
+        'Sterile surgical gowns and gloves',
+        'Scalpel and surgical blades',
+        'Hemostats and forceps',
+        'Surgical sutures and needles',
+        'Electrocautery device',
+        'Surgical sponges and gauze'
+      ],
+      estimatedTime: '10 min'
+    },
+    {
+      id: 'pre-procedure',
+      title: 'Pre-Operative Preparation',
+      iconName: 'Clipboard',
+      color: 'text-accent',
+      bgColor: 'bg-accent/10',
+      description: 'Patient preparation and safety verification',
+      items: [
+        'Verify patient identity and surgical site',
+        'Confirm informed consent',
+        'Complete surgical safety checklist',
+        'Administer prophylactic antibiotics',
+        'Position patient appropriately',
+        'Prepare and drape surgical site'
+      ],
+      estimatedTime: '20 min'
+    },
+    {
+      id: 'steps',
+      title: 'Surgical Procedure',
+      iconName: 'PlayCircle',
+      color: 'text-warning',
+      bgColor: 'bg-warning/10',
+      description: 'Main surgical intervention steps',
+      items: [
+        'Make initial incision',
+        'Achieve hemostasis',
+        'Identify anatomical landmarks',
+        'Perform primary procedure',
+        'Irrigate surgical site',
+        'Close in layers'
+      ],
+      estimatedTime: '45 min'
+    },
+    {
+      id: 'post-procedure',
+      title: 'Post-Operative Care',
+      iconName: 'FileCheck',
+      color: 'text-success',
+      bgColor: 'bg-success/10',
+      description: 'Recovery and documentation',
+      items: [
+        'Apply sterile dressing',
+        'Monitor vital signs',
+        'Document procedure details',
+        'Post-operative orders',
+        'Patient recovery instructions'
+      ],
+      estimatedTime: '15 min'
+    }
+  ];
+
+  const generateEmergencySections = () => [
+    {
+      id: 'equipment',
+      title: 'Emergency Equipment',
+      iconName: 'Package',
+      color: 'text-primary',
+      bgColor: 'bg-primary/10',
+      description: 'Critical care and resuscitation equipment',
+      items: [
+        'Defibrillator/AED',
+        'Bag-valve mask',
+        'Oxygen delivery systems',
+        'IV access supplies',
+        'Emergency medications',
+        'Cardiac monitor'
+      ],
+      estimatedTime: '3 min'
+    },
+    {
+      id: 'pre-procedure',
+      title: 'Initial Assessment',
+      iconName: 'Clipboard',
+      color: 'text-accent',
+      bgColor: 'bg-accent/10',
+      description: 'Rapid assessment and stabilization',
+      items: [
+        'Primary survey (ABCDE)',
+        'Obtain vital signs',
+        'Establish IV access',
+        'Connect monitoring equipment',
+        'Assess neurological status',
+        'Identify immediate threats'
+      ],
+      estimatedTime: '5 min'
+    },
+    {
+      id: 'steps',
+      title: 'Emergency Intervention',
+      iconName: 'PlayCircle',
+      color: 'text-warning',
+      bgColor: 'bg-warning/10',
+      description: 'Life-saving interventions',
+      items: [
+        'Address airway compromise',
+        'Provide respiratory support',
+        'Manage circulatory issues',
+        'Control bleeding',
+        'Administer emergency medications',
+        'Prepare for transfer if needed'
+      ],
+      estimatedTime: '20 min'
+    },
+    {
+      id: 'post-procedure',
+      title: 'Stabilization & Transfer',
+      iconName: 'FileCheck',
+      color: 'text-success',
+      bgColor: 'bg-success/10',
+      description: 'Ongoing care and disposition',
+      items: [
+        'Continuous monitoring',
+        'Document interventions',
+        'Prepare transfer report',
+        'Family communication',
+        'Follow-up care plan'
+      ],
+      estimatedTime: '10 min'
+    }
+  ];
+
+  const generateWoundCareSections = () => [
+    {
+      id: 'equipment',
+      title: 'Wound Care Supplies',
+      iconName: 'Package',
+      color: 'text-primary',
+      bgColor: 'bg-primary/10',
+      description: 'Sterile wound care materials',
+      items: [
+        'Sterile gloves',
+        'Normal saline solution',
+        'Sterile gauze pads',
+        'Medical tape',
+        'Antiseptic solution',
+        'Appropriate dressings'
+      ],
+      estimatedTime: '5 min'
+    },
+    {
+      id: 'pre-procedure',
+      title: 'Wound Assessment',
+      iconName: 'Clipboard',
+      color: 'text-accent',
+      bgColor: 'bg-accent/10',
+      description: 'Evaluation and preparation',
+      items: [
+        'Assess wound size and depth',
+        'Evaluate wound drainage',
+        'Check for signs of infection',
+        'Pain assessment',
+        'Position patient comfortably',
+        'Explain procedure to patient'
+      ],
+      estimatedTime: '8 min'
+    },
+    {
+      id: 'steps',
+      title: 'Wound Care Procedure',
+      iconName: 'PlayCircle',
+      color: 'text-warning',
+      bgColor: 'bg-warning/10',
+      description: 'Cleaning and dressing application',
+      items: [
+        'Perform hand hygiene',
+        'Remove old dressing carefully',
+        'Clean wound with saline',
+        'Pat dry surrounding skin',
+        'Apply appropriate dressing',
+        'Secure with medical tape'
+      ],
+      estimatedTime: '15 min'
+    },
+    {
+      id: 'post-procedure',
+      title: 'Documentation & Follow-up',
+      iconName: 'FileCheck',
+      color: 'text-success',
+      bgColor: 'bg-success/10',
+      description: 'Care documentation and instructions',
+      items: [
+        'Document wound appearance',
+        'Record dressing change',
+        'Patient education',
+        'Schedule next dressing change',
+        'Signs to watch for'
+      ],
+      estimatedTime: '7 min'
+    }
+  ];
+
+  const generateGeneralSections = () => [
+    {
+      id: 'equipment',
+      title: 'Required Equipment',
+      iconName: 'Package',
+      color: 'text-primary',
+      bgColor: 'bg-primary/10',
+      description: 'Essential tools and supplies',
+      items: [
+        'Personal protective equipment',
+        'Sterile supplies as needed',
+        'Monitoring equipment',
+        'Documentation materials',
+        'Emergency supplies',
+        'Communication devices'
+      ],
+      estimatedTime: '5 min'
+    },
+    {
+      id: 'pre-procedure',
+      title: 'Pre-Procedure Steps',
+      iconName: 'Clipboard',
+      color: 'text-accent',
+      bgColor: 'bg-accent/10',
+      description: 'Preparation and safety checks',
+      items: [
+        'Verify patient identity',
+        'Obtain informed consent',
+        'Perform hand hygiene',
+        'Position patient appropriately',
+        'Ensure privacy and comfort',
+        'Gather necessary supplies'
+      ],
+      estimatedTime: '10 min'
+    },
+    {
+      id: 'steps',
+      title: 'Main Procedure',
+      iconName: 'PlayCircle',
+      color: 'text-warning',
+      bgColor: 'bg-warning/10',
+      description: 'Core procedure execution',
+      items: [
+        'Follow established protocol',
+        'Monitor patient response',
+        'Maintain sterile technique',
+        'Document key findings',
+        'Communicate with team',
+        'Ensure patient safety'
+      ],
+      estimatedTime: '25 min'
+    },
+    {
+      id: 'post-procedure',
+      title: 'Post-Procedure Care',
+      iconName: 'FileCheck',
+      color: 'text-success',
+      bgColor: 'bg-success/10',
+      description: 'Completion and follow-up',
+      items: [
+        'Clean up work area',
+        'Complete documentation',
+        'Provide patient instructions',
+        'Schedule follow-up if needed',
+        'Ensure proper disposal'
+      ],
+      estimatedTime: '10 min'
+    }
+  ];
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -34,34 +390,29 @@ export default function Checklist() {
     }
   };
 
-  const handleSubmit = async () => {
-    setIsSubmitting(true);
-    
-    // Simulate processing
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    // Navigate to checklist outline view
-    if (inputMethod === 'upload' && file) {
-      navigate('/skill-training/checklist/outline', { 
-        state: { 
-          source: 'upload', 
-          filename: file.name 
-        } 
-      });
-    } else if (inputMethod === 'manual' && functionalCategory && targetAudience) {
-      navigate('/skill-training/checklist/outline', { 
-        state: { 
-          source: 'manual', 
-          functionalCategory, 
-          targetAudience 
-        } 
-      });
-    }
-    
-    setIsSubmitting(false);
+  const handleViewFullChecklist = () => {
+    navigate('/skill-training/checklist/editor', { 
+      state: { 
+        checklistData,
+        source: inputMethod,
+        filename: file?.name,
+        functionalCategory,
+        targetAudience
+      } 
+    });
   };
 
-  const canSubmit = () => {
+  const getIconComponent = (iconName: string) => {
+    switch (iconName) {
+      case 'Package': return Package;
+      case 'Clipboard': return Clipboard;
+      case 'PlayCircle': return PlayCircle;
+      case 'FileCheck': return FileCheck;
+      default: return Package;
+    }
+  };
+
+  const canGenerate = () => {
     if (inputMethod === 'upload') return file !== null;
     if (inputMethod === 'manual') return functionalCategory.trim() !== '' && targetAudience.trim() !== '';
     return false;
@@ -85,12 +436,23 @@ export default function Checklist() {
               </div>
               <div>
                 <h1 className="text-xl font-semibold text-foreground">Create Checklist</h1>
-                <p className="text-sm text-muted-foreground">Generate your training checklist</p>
+                <p className="text-sm text-muted-foreground">
+                  {checklistData ? 'Generated checklist ready' : 'Enter details to generate checklist'}
+                </p>
               </div>
             </div>
-            <Badge variant="secondary" className="bg-primary/10 text-primary">
-              <FileText className="h-3 w-3 mr-1" />
-              Step 1 of 2
+            <Badge variant="secondary" className={checklistData ? "bg-success/10 text-success" : "bg-primary/10 text-primary"}>
+              {checklistData ? (
+                <>
+                  <CheckCircle className="h-3 w-3 mr-1" />
+                  Ready
+                </>
+              ) : (
+                <>
+                  <FileText className="h-3 w-3 mr-1" />
+                  Input Required
+                </>
+              )}
             </Badge>
           </div>
         </div>
@@ -98,179 +460,128 @@ export default function Checklist() {
 
       {/* Main Content */}
       <main className="container mx-auto px-6 py-8">
-        <div className="max-w-3xl mx-auto">
-          {/* Introduction */}
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-foreground mb-4">
-              Generate Your Training Checklist
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Create a comprehensive checklist by uploading a document or providing specific details about your training needs.
-            </p>
-          </div>
-
-          {/* Input Method Selection */}
-          {!inputMethod && (
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
-              <Card 
-                className="cursor-pointer hover:shadow-lg transition-all duration-300 border-2 hover:border-primary/30"
-                onClick={() => setInputMethod('upload')}
-              >
-                <CardHeader className="text-center">
-                  <div className="mx-auto bg-primary/10 text-primary p-4 rounded-full w-16 h-16 flex items-center justify-center mb-4">
-                    <Upload className="h-8 w-8" />
-                  </div>
-                  <CardTitle>Upload Document</CardTitle>
-                  <CardDescription>
-                    Upload an existing procedure document to generate a checklist
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2 text-sm text-muted-foreground">
-                    <div className="flex items-center space-x-2">
-                      <CheckCircle className="h-4 w-4 text-success" />
-                      <span>Supports PDF, DOC, DOCX</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <CheckCircle className="h-4 w-4 text-success" />
-                      <span>Automatic content extraction</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <CheckCircle className="h-4 w-4 text-success" />
-                      <span>Quick setup</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card 
-                className="cursor-pointer hover:shadow-lg transition-all duration-300 border-2 hover:border-accent/30"
-                onClick={() => setInputMethod('manual')}
-              >
-                <CardHeader className="text-center">
-                  <div className="mx-auto bg-accent/10 text-accent p-4 rounded-full w-16 h-16 flex items-center justify-center mb-4">
-                    <FileText className="h-8 w-8" />
-                  </div>
-                  <CardTitle>Manual Input</CardTitle>
-                  <CardDescription>
-                    Specify functional category and target audience for custom generation
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2 text-sm text-muted-foreground">
-                    <div className="flex items-center space-x-2">
-                      <CheckCircle className="h-4 w-4 text-success" />
-                      <span>Customized content</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <CheckCircle className="h-4 w-4 text-success" />
-                      <span>Audience-specific</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <CheckCircle className="h-4 w-4 text-success" />
-                      <span>Flexible parameters</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+        <div className="grid lg:grid-cols-2 gap-8">
+          {/* Left Panel - Input */}
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-bold text-foreground mb-4">
+                Generate Your Checklist
+              </h2>
+              <p className="text-muted-foreground">
+                Choose your input method and see the checklist generate in real-time.
+              </p>
             </div>
-          )}
 
-          {/* Upload Form */}
-          {inputMethod === 'upload' && (
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <div>
+            {/* Input Method Selection */}
+            {!inputMethod && (
+              <div className="grid gap-4">
+                <Card 
+                  className="cursor-pointer hover:shadow-lg transition-all duration-300 border-2 hover:border-primary/30"
+                  onClick={() => setInputMethod('upload')}
+                >
+                  <CardHeader className="text-center pb-4">
+                    <div className="mx-auto bg-primary/10 text-primary p-3 rounded-full w-12 h-12 flex items-center justify-center mb-3">
+                      <Upload className="h-6 w-6" />
+                    </div>
+                    <CardTitle className="text-lg">Upload Document</CardTitle>
+                    <CardDescription>
+                      Upload a procedure document for automatic checklist generation
+                    </CardDescription>
+                  </CardHeader>
+                </Card>
+
+                <Card 
+                  className="cursor-pointer hover:shadow-lg transition-all duration-300 border-2 hover:border-accent/30"
+                  onClick={() => setInputMethod('manual')}
+                >
+                  <CardHeader className="text-center pb-4">
+                    <div className="mx-auto bg-accent/10 text-accent p-3 rounded-full w-12 h-12 flex items-center justify-center mb-3">
+                      <FileText className="h-6 w-6" />
+                    </div>
+                    <CardTitle className="text-lg">Manual Input</CardTitle>
+                    <CardDescription>
+                      Describe your procedure for custom checklist generation
+                    </CardDescription>
+                  </CardHeader>
+                </Card>
+              </div>
+            )}
+
+            {/* Upload Form */}
+            {inputMethod === 'upload' && (
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
                     <CardTitle className="flex items-center space-x-2">
                       <Upload className="h-5 w-5 text-primary" />
                       <span>Document Upload</span>
                     </CardTitle>
-                    <CardDescription>
-                      Upload your procedure document to generate a checklist
-                    </CardDescription>
+                    <Button variant="ghost" size="sm" onClick={() => setInputMethod(null)}>
+                      Change Method
+                    </Button>
                   </div>
-                  <Button variant="ghost" size="sm" onClick={() => setInputMethod(null)}>
-                    Change Method
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="border-2 border-dashed border-border rounded-lg p-8 text-center">
-                  <Upload className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  {file ? (
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-center space-x-2 text-success">
-                        <CheckCircle className="h-5 w-5" />
-                        <span className="font-medium">{file.name}</span>
-                      </div>
-                      <p className="text-sm text-muted-foreground">
-                        File size: {(file.size / 1024 / 1024).toFixed(2)} MB
-                      </p>
-                      <Button variant="outline" size="sm" onClick={() => setFile(null)}>
-                        Remove File
-                      </Button>
-                    </div>
-                  ) : (
-                    <div className="space-y-4">
-                      <div>
-                        <h3 className="text-lg font-medium mb-2">Choose a file to upload</h3>
-                        <p className="text-muted-foreground">
-                          Drag and drop your file here, or click to browse
+                </CardHeader>
+                <CardContent>
+                  <div className="border-2 border-dashed border-border rounded-lg p-6 text-center">
+                    {file ? (
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-center space-x-2 text-success">
+                          <CheckCircle className="h-5 w-5" />
+                          <span className="font-medium">{file.name}</span>
+                        </div>
+                        <p className="text-sm text-muted-foreground">
+                          File size: {(file.size / 1024 / 1024).toFixed(2)} MB
                         </p>
+                        <Button variant="outline" size="sm" onClick={() => setFile(null)}>
+                          Remove File
+                        </Button>
                       </div>
-                      <Input
-                        type="file"
-                        accept=".pdf,.doc,.docx"
-                        onChange={handleFileUpload}
-                        className="max-w-xs mx-auto"
-                      />
-                      <p className="text-xs text-muted-foreground">
-                        Supported formats: PDF, DOC, DOCX (Max 10MB)
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          )}
+                    ) : (
+                      <div className="space-y-4">
+                        <Upload className="h-8 w-8 text-muted-foreground mx-auto" />
+                        <div>
+                          <h3 className="font-medium mb-2">Choose a file</h3>
+                          <Input
+                            type="file"
+                            accept=".pdf,.doc,.docx"
+                            onChange={handleFileUpload}
+                            className="max-w-xs mx-auto"
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
 
-          {/* Manual Input Form */}
-          {inputMethod === 'manual' && (
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <div>
+            {/* Manual Input Form */}
+            {inputMethod === 'manual' && (
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
                     <CardTitle className="flex items-center space-x-2">
                       <FileText className="h-5 w-5 text-accent" />
                       <span>Manual Input</span>
                     </CardTitle>
-                    <CardDescription>
-                      Provide details to generate a customized checklist
-                    </CardDescription>
+                    <Button variant="ghost" size="sm" onClick={() => setInputMethod(null)}>
+                      Change Method
+                    </Button>
                   </div>
-                  <Button variant="ghost" size="sm" onClick={() => setInputMethod(null)}>
-                    Change Method
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
+                </CardHeader>
+                <CardContent className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="functional-category" className="flex items-center space-x-2">
                       <Target className="h-4 w-4 text-primary" />
-                      <span>Functional Category</span>
+                      <span>Procedure Type</span>
                     </Label>
                     <Textarea
                       id="functional-category"
-                      placeholder="e.g., Emergency Procedures, Surgical Prep, Patient Assessment, Wound Care..."
+                      placeholder="e.g., Wound Care, Surgical Preparation, Emergency Response, Patient Assessment..."
                       value={functionalCategory}
                       onChange={(e) => setFunctionalCategory(e.target.value)}
-                      className="min-h-[100px]"
+                      className="min-h-[80px]"
                     />
-                    <p className="text-xs text-muted-foreground">
-                      Describe the type of procedure or medical task
-                    </p>
                   </div>
 
                   <div className="space-y-2">
@@ -280,61 +591,118 @@ export default function Checklist() {
                     </Label>
                     <Textarea
                       id="target-audience"
-                      placeholder="e.g., Nursing Students, Resident Physicians, Experienced Nurses, Medical Students..."
+                      placeholder="e.g., Nursing Students, Resident Physicians, Experienced RNs, Medical Students..."
                       value={targetAudience}
                       onChange={(e) => setTargetAudience(e.target.value)}
-                      className="min-h-[100px]"
+                      className="min-h-[80px]"
                     />
-                    <p className="text-xs text-muted-foreground">
-                      Specify the skill level and role of the trainees
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Generation Progress */}
+            {isGenerating && (
+              <Card>
+                <CardContent className="p-6">
+                  <div className="space-y-3">
+                    <div className="flex items-center space-x-2">
+                      <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                      <span className="font-medium">Generating checklist...</span>
+                    </div>
+                    <Progress value={generationProgress} className="w-full" />
+                    <p className="text-sm text-muted-foreground">
+                      Analyzing content and creating structured checklist
                     </p>
                   </div>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+
+          {/* Right Panel - Generated Outline */}
+          <div className="space-y-6">
+            {checklistData ? (
+              <>
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground mb-2">
+                    Generated Checklist
+                  </h2>
+                  <p className="text-muted-foreground">
+                    Your checklist is ready with {checklistData.sections.length} sections
+                  </p>
                 </div>
 
-                <div className="bg-muted/50 p-4 rounded-lg">
-                  <div className="flex items-start space-x-3">
-                    <AlertCircle className="h-5 w-5 text-primary mt-0.5" />
-                    <div className="space-y-1">
-                      <h4 className="font-medium">Tips for Better Results</h4>
-                      <ul className="text-sm text-muted-foreground space-y-1">
-                        <li>• Be specific about the procedure or task</li>
-                        <li>• Include relevant medical specialties or departments</li>
-                        <li>• Mention any special equipment or environments</li>
-                        <li>• Consider the experience level of your audience</li>
-                      </ul>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>{checklistData.title}</CardTitle>
+                    <CardDescription>{checklistData.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {checklistData.sections.map((section: any, index: number) => {
+                        const Icon = getIconComponent(section.iconName);
+                        return (
+                          <div key={section.id} className="flex items-start space-x-3 p-3 rounded-lg bg-muted/30">
+                            <div className={`${section.bgColor} ${section.color} p-2 rounded-lg`}>
+                              <Icon className="h-5 w-5" />
+                            </div>
+                            <div className="flex-1 space-y-1">
+                              <h3 className="font-medium">{section.title}</h3>
+                              <p className="text-sm text-muted-foreground">{section.description}</p>
+                              <div className="flex items-center space-x-4 text-xs text-muted-foreground">
+                                <span>{section.items.length} items</span>
+                                <span>~{section.estimatedTime}</span>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          )}
+                  </CardContent>
+                </Card>
 
-          {/* Submit Button */}
-          {inputMethod && (
-            <div className="mt-8 text-center">
-              <Button 
-                onClick={handleSubmit}
-                disabled={!canSubmit() || isSubmitting}
-                size="lg"
-                className="min-w-[200px]"
-              >
-                {isSubmitting ? (
-                  <>
-                    <div className="animate-spin h-4 w-4 mr-2 border-2 border-white/30 border-t-white rounded-full" />
-                    Generating...
-                  </>
-                ) : (
-                  <>
-                    Generate Checklist
-                    <ChevronRight className="ml-2 h-4 w-4" />
-                  </>
-                )}
-              </Button>
-              <p className="mt-2 text-sm text-muted-foreground">
-                This will generate a comprehensive 4-section checklist
-              </p>
-            </div>
-          )}
+                <Card className="bg-muted/30 border-dashed">
+                  <CardContent className="p-6">
+                    <div className="flex items-start space-x-3">
+                      <Eye className="h-5 w-5 text-primary mt-1" />
+                      <div className="space-y-2">
+                        <h3 className="font-medium">Ready for Interactive Use</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Your checklist includes step-by-step instructions, progress tracking, 
+                          and interactive elements. Click below to start using it.
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Button 
+                  onClick={handleViewFullChecklist} 
+                  size="lg" 
+                  className="w-full"
+                >
+                  Open Interactive Checklist
+                  <ChevronRight className="ml-2 h-4 w-4" />
+                </Button>
+              </>
+            ) : (
+              <div className="flex items-center justify-center h-96 border-2 border-dashed border-border rounded-lg">
+                <div className="text-center space-y-3">
+                  <FileText className="h-12 w-12 text-muted-foreground mx-auto" />
+                  <h3 className="text-lg font-medium text-muted-foreground">
+                    Checklist Preview
+                  </h3>
+                  <p className="text-muted-foreground">
+                    {canGenerate() 
+                      ? "Generating your checklist..." 
+                      : "Enter details on the left to see your checklist here"
+                    }
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </main>
     </div>
