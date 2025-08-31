@@ -344,7 +344,10 @@ export default function ChecklistEditor() {
                 <div className="flex items-center space-x-3 mb-4">
                   {currentSectionInfo && (
                     <div className={`${currentSectionInfo.bgColor} ${currentSectionInfo.color} p-2 rounded-lg`}>
-                      <currentSectionInfo.icon className="h-6 w-6" />
+                      {(() => {
+                        const Icon = getIconComponent(currentSectionInfo.iconName);
+                        return <Icon className="h-6 w-6" />;
+                      })()}
                     </div>
                   )}
                   <div>
