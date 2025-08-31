@@ -220,7 +220,7 @@ export default function ChecklistEditor() {
                       <div className="flex-1 min-w-0">
                         <div className="font-medium truncate">{section.title}</div>
                         <div className="text-xs opacity-75">
-                          {completedCount}/{sectionItems.length} ({sectionPercentage}%)
+                          {section.items.length} items
                         </div>
                       </div>
                     </div>
