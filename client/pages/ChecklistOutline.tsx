@@ -173,7 +173,7 @@ export default function ChecklistOutline() {
             
             <div className="grid gap-4">
               {checklistData.sections.map((section, index) => {
-                const Icon = section.icon;
+                const Icon = getIconComponent(section.iconName);
                 return (
                   <Card key={section.id} className="hover:shadow-md transition-shadow">
                     <CardContent className="p-6">
