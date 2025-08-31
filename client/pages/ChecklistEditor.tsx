@@ -204,11 +204,6 @@ export default function ChecklistEditor() {
               {sections.map((section: any) => {
                 const Icon = getIconComponent(section.iconName);
                 const isActive = activeSection === section.id;
-                const sectionItems = getEnhancedItems(section.items, section.id);
-                const completedCount = sectionItems.filter(item => item.completed).length;
-                const sectionPercentage = sectionItems.length > 0 
-                  ? Math.round((completedCount / sectionItems.length) * 100) 
-                  : 0;
                 
                 return (
                   <button
