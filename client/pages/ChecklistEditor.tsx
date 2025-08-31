@@ -196,17 +196,6 @@ export default function ChecklistEditor() {
         {/* Left Sidebar - Navigation */}
         <div className="w-64 border-r border-border bg-muted/30 flex-shrink-0">
           <div className="p-4">
-            <div className="mb-4">
-              <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide mb-2">
-                Overall Progress
-              </h3>
-              <Progress value={overallProgress} className="w-full" />
-              <p className="text-xs text-muted-foreground mt-1">
-                {Math.round(overallProgress)}% of checklist completed
-              </p>
-            </div>
-            
-            <Separator className="my-4" />
             
             <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide mb-4">
               Sections
