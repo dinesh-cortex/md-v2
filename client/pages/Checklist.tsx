@@ -665,7 +665,7 @@ export default function Checklist() {
                       <div className="flex-1 space-y-1">
                         <h3 className="font-semibold">Ready for Interactive Use</h3>
                         <p className="text-sm text-muted-foreground">
-                          Step-by-step instructions with progress tracking and multimedia support
+                          Step-by-step instructions with multimedia support and interactive elements
                         </p>
                       </div>
                     </div>
