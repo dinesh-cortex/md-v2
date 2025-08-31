@@ -304,7 +304,7 @@ export default function ChecklistEditor() {
             </h3>
             <div className="space-y-2">
               {sections.map((section) => {
-                const Icon = section.icon;
+                const Icon = getIconComponent(section.iconName);
                 const isActive = activeSection === section.id;
                 const sectionItems = sectionContent[section.id as keyof typeof sectionContent].items;
                 const completedItems = sectionItems.filter(item => item.completed).length;
