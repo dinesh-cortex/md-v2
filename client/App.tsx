@@ -26,6 +26,13 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/skill-training" element={<SkillTraining />} />
+          <Route path="/skill-training/checklist" element={<Checklist />} />
+          <Route path="/skill-training/checklist/outline" element={<ChecklistOutline />} />
+          <Route path="/skill-training/checklist/editor" element={<ChecklistEditor />} />
+          <Route path="/skill-training/practice" element={<Practice />} />
+          <Route path="/skill-training/osce" element={<OSCE />} />
+          <Route path="/cognitive-course" element={<CognitiveCourse />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
