@@ -54,8 +54,7 @@ export default function SkillTraining() {
             Select Your Training Module
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Choose from our comprehensive skill training modules designed to enhance your 
-            practical healthcare abilities through interactive learning.
+            Create interactive training content for healthcare procedures.
           </p>
         </div>
 
