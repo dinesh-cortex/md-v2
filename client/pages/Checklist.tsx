@@ -176,11 +176,11 @@ export default function Checklist() {
   const generateEmergencySections = () => [
     {
       id: 'equipment',
-      title: 'Emergency Equipment',
+      title: 'Equipment',
       iconName: 'Package',
       color: 'text-primary',
       bgColor: 'bg-primary/10',
-      description: 'Critical care and resuscitation equipment',
+      description: 'Emergency & resuscitation tools',
       items: [
         'Defibrillator/AED',
         'Bag-valve mask',
@@ -193,11 +193,11 @@ export default function Checklist() {
     },
     {
       id: 'pre-procedure',
-      title: 'Initial Assessment',
+      title: 'Pre-Procedure',
       iconName: 'Clipboard',
       color: 'text-accent',
       bgColor: 'bg-accent/10',
-      description: 'Rapid assessment and stabilization',
+      description: 'Rapid assessment & setup',
       items: [
         'Primary survey (ABCDE)',
         'Obtain vital signs',
@@ -210,7 +210,7 @@ export default function Checklist() {
     },
     {
       id: 'steps',
-      title: 'Emergency Intervention',
+      title: 'Steps',
       iconName: 'PlayCircle',
       color: 'text-warning',
       bgColor: 'bg-warning/10',
@@ -227,11 +227,11 @@ export default function Checklist() {
     },
     {
       id: 'post-procedure',
-      title: 'Stabilization & Transfer',
+      title: 'Post-Procedure',
       iconName: 'FileCheck',
       color: 'text-success',
       bgColor: 'bg-success/10',
-      description: 'Ongoing care and disposition',
+      description: 'Stabilization & transfer',
       items: [
         'Continuous monitoring',
         'Document interventions',
