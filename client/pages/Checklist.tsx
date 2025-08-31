@@ -584,19 +584,18 @@ export default function Checklist() {
               </Card>
             )}
 
-            {/* Generation Progress */}
+            {/* Generation Status */}
             {isGenerating && (
               <Card>
                 <CardContent className="p-6">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-2">
-                      <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                      <span className="font-medium">Generating checklist...</span>
+                  <div className="flex items-center space-x-3">
+                    <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                    <div>
+                      <p className="font-medium">Generating checklist...</p>
+                      <p className="text-sm text-muted-foreground">
+                        Creating structured content for your procedure
+                      </p>
                     </div>
-                    <Progress value={generationProgress} className="w-full" />
-                    <p className="text-sm text-muted-foreground">
-                      Analyzing content and creating structured checklist
-                    </p>
                   </div>
                 </CardContent>
               </Card>
