@@ -138,18 +138,6 @@ export default function ChecklistEditor() {
   const currentSectionData = sections.find((s: any) => s.id === activeSection);
   const currentItems = currentSectionData ? getEnhancedItems(currentSectionData.items, activeSection) : [];
   
-  // Calculate progress
-  const totalItemsInSection = currentItems.length;
-  const completedItemsInSection = currentItems.filter(item => item.completed).length;
-  const sectionProgress = totalItemsInSection > 0 ? (completedItemsInSection / totalItemsInSection) * 100 : 0;
-
-  const overallProgress = sections.length > 0 
-    ? sections.reduce((acc: number, section: any) => {
-        const sectionItems = getEnhancedItems(section.items, section.id);
-        const completed = sectionItems.filter(item => item.completed).length;
-        return acc + (completed / sectionItems.length);
-      }, 0) / sections.length * 100
-    : 0;
 
   if (!checklistData) {
     return (
