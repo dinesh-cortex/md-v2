@@ -244,7 +244,7 @@ export default function SkillTraining() {
         {/* Bottom Info */}
         <div className="mt-12 text-center">
           <p className="text-muted-foreground">
-            All modules include progress tracking, performance analytics, and continuing education credits.
+            Create engaging training content with multimedia support and interactive elements.
           </p>
         </div>
       </main>
