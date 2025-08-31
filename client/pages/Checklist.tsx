@@ -33,12 +33,11 @@ export default function Checklist() {
   const [functionalCategory, setFunctionalCategory] = useState("");
   const [targetAudience, setTargetAudience] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
-  const [generationProgress, setGenerationProgress] = useState(0);
   const [checklistData, setChecklistData] = useState<any>(null);
 
   // Real-time generation as user types
   useEffect(() => {
-    if ((inputMethod === 'manual' && functionalCategory.trim() && targetAudience.trim()) || 
+    if ((inputMethod === 'manual' && functionalCategory.trim() && targetAudience.trim()) ||
         (inputMethod === 'upload' && file)) {
       generateOutline();
     } else {
@@ -48,24 +47,9 @@ export default function Checklist() {
 
   const generateOutline = async () => {
     setIsGenerating(true);
-    setGenerationProgress(0);
-
-    // Simulate real-time generation with progress
-    const progressInterval = setInterval(() => {
-      setGenerationProgress(prev => {
-        if (prev >= 90) {
-          clearInterval(progressInterval);
-          return 90;
-        }
-        return prev + 10;
-      });
-    }, 200);
 
     // Simulate processing time
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    clearInterval(progressInterval);
-    setGenerationProgress(100);
+    await new Promise(resolve => setTimeout(resolve, 1000));
 
     // Generate realistic checklist based on input
     const generatedData = generateRealisticChecklist();
