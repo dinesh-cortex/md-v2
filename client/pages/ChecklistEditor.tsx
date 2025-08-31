@@ -259,14 +259,6 @@ export default function ChecklistEditor() {
                     </div>
                   )}
                 </div>
-                
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">Section Progress</span>
-                    <span className="font-medium">{Math.round(sectionProgress)}%</span>
-                  </div>
-                  <Progress value={sectionProgress} className="w-full" />
-                </div>
               </div>
 
               {/* Checklist Items */}
