@@ -200,9 +200,7 @@ export default function SkillTraining() {
                 <CardContent>
                   <div className="space-y-4">
                     <p className="text-muted-foreground">
-                      Take comprehensive practical examinations that test your clinical skills 
-                      in standardized scenarios. Receive detailed performance feedback and 
-                      areas for improvement.
+                      Create comprehensive practical examinations with performance feedback.
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <Badge variant="secondary">
