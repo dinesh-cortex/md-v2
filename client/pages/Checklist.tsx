@@ -316,11 +316,11 @@ export default function Checklist() {
   const generateGeneralSections = () => [
     {
       id: 'equipment',
-      title: 'Required Equipment',
+      title: 'Equipment',
       iconName: 'Package',
       color: 'text-primary',
       bgColor: 'bg-primary/10',
-      description: 'Essential tools and supplies',
+      description: 'Essential tools & supplies',
       items: [
         'Personal protective equipment',
         'Sterile supplies as needed',
@@ -333,11 +333,11 @@ export default function Checklist() {
     },
     {
       id: 'pre-procedure',
-      title: 'Pre-Procedure Steps',
+      title: 'Pre-Procedure',
       iconName: 'Clipboard',
       color: 'text-accent',
       bgColor: 'bg-accent/10',
-      description: 'Preparation and safety checks',
+      description: 'Safety checks & preparation',
       items: [
         'Verify patient identity',
         'Obtain informed consent',
@@ -350,7 +350,7 @@ export default function Checklist() {
     },
     {
       id: 'steps',
-      title: 'Main Procedure',
+      title: 'Steps',
       iconName: 'PlayCircle',
       color: 'text-warning',
       bgColor: 'bg-warning/10',
@@ -367,11 +367,11 @@ export default function Checklist() {
     },
     {
       id: 'post-procedure',
-      title: 'Post-Procedure Care',
+      title: 'Post-Procedure',
       iconName: 'FileCheck',
       color: 'text-success',
       bgColor: 'bg-success/10',
-      description: 'Completion and follow-up',
+      description: 'Cleanup & documentation',
       items: [
         'Clean up work area',
         'Complete documentation',
