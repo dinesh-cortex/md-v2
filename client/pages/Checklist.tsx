@@ -633,27 +633,39 @@ export default function Checklist() {
                   </p>
                 </div>
 
-                <Card>
-                  <CardHeader>
-                    <CardTitle>{checklistData.title}</CardTitle>
-                    <CardDescription>{checklistData.description}</CardDescription>
+                <Card className="border-0 shadow-sm">
+                  <CardHeader className="pb-4">
+                    <CardTitle className="text-lg">{checklistData.title}</CardTitle>
+                    <CardDescription className="text-sm">{checklistData.description}</CardDescription>
                   </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
+                  <CardContent className="pt-0">
+                    <div className="grid grid-cols-2 gap-3">
                       {checklistData.sections.map((section: any, index: number) => {
                         const Icon = getIconComponent(section.iconName);
                         return (
-                          <div key={section.id} className="flex items-start space-x-3 p-3 rounded-lg bg-muted/30">
-                            <div className={`${section.bgColor} ${section.color} p-2 rounded-lg`}>
-                              <Icon className="h-5 w-5" />
-                            </div>
-                            <div className="flex-1 space-y-1">
-                              <h3 className="font-medium">{section.title}</h3>
-                              <p className="text-sm text-muted-foreground">{section.description}</p>
-                              <div className="flex items-center space-x-4 text-xs text-muted-foreground">
-                                <span>{section.items.length} items</span>
-                                <span>~{section.estimatedTime}</span>
+                          <div key={section.id} className="group relative p-4 rounded-xl border border-border hover:border-primary/30 hover:shadow-sm transition-all duration-200">
+                            <div className="flex flex-col items-center text-center space-y-3">
+                              <div className={`${section.bgColor} ${section.color} p-3 rounded-xl shadow-sm group-hover:scale-105 transition-transform duration-200`}>
+                                <Icon className="h-6 w-6" />
                               </div>
+                              <div className="space-y-1">
+                                <h3 className="font-semibold text-sm">{section.title}</h3>
+                                <p className="text-xs text-muted-foreground leading-relaxed">{section.description}</p>
+                              </div>
+                              <div className="flex items-center justify-center space-x-3 text-xs text-muted-foreground">
+                                <div className="flex items-center space-x-1">
+                                  <CheckCircle className="h-3 w-3" />
+                                  <span>{section.items.length}</span>
+                                </div>
+                                <div className="w-1 h-1 rounded-full bg-muted-foreground/30" />
+                                <div className="flex items-center space-x-1">
+                                  <Clock className="h-3 w-3" />
+                                  <span>{section.estimatedTime}</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute top-2 right-2 text-xs font-mono text-muted-foreground/50">
+                              {String(index + 1).padStart(2, '0')}
                             </div>
                           </div>
                         );
