@@ -208,11 +208,23 @@ export default function ChecklistEditor() {
     }
   };
 
-  const sections = [
-    { id: 'equipment', title: 'Equipment', icon: Package, color: 'text-primary', bgColor: 'bg-primary/10' },
-    { id: 'pre-procedure', title: 'Pre-Procedure', icon: Clipboard, color: 'text-accent', bgColor: 'bg-accent/10' },
-    { id: 'steps', title: 'Procedure Steps', icon: PlayCircle, color: 'text-warning', bgColor: 'bg-warning/10' },
-    { id: 'post-procedure', title: 'Post-Procedure', icon: FileCheck, color: 'text-success', bgColor: 'bg-success/10' }
+  // Map icon names to components
+  const getIconComponent = (iconName: string) => {
+    switch (iconName) {
+      case 'Package': return Package;
+      case 'Clipboard': return Clipboard;
+      case 'PlayCircle': return PlayCircle;
+      case 'FileCheck': return FileCheck;
+      default: return Package;
+    }
+  };
+
+  // Use sections from checklistData if available, otherwise use defaults
+  const sections = checklistData?.sections || [
+    { id: 'equipment', title: 'Equipment', iconName: 'Package', color: 'text-primary', bgColor: 'bg-primary/10' },
+    { id: 'pre-procedure', title: 'Pre-Procedure', iconName: 'Clipboard', color: 'text-accent', bgColor: 'bg-accent/10' },
+    { id: 'steps', title: 'Procedure Steps', iconName: 'PlayCircle', color: 'text-warning', bgColor: 'bg-warning/10' },
+    { id: 'post-procedure', title: 'Post-Procedure', iconName: 'FileCheck', color: 'text-success', bgColor: 'bg-success/10' }
   ];
 
   const toggleItemCompletion = (itemId: number) => {
