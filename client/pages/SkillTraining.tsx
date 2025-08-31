@@ -80,9 +80,7 @@ export default function SkillTraining() {
                 <CardContent>
                   <div className="space-y-4">
                     <p className="text-muted-foreground">
-                      Create and follow comprehensive checklists for medical procedures. 
-                      Generate custom checklists by uploading documents or specifying 
-                      functional categories and target audiences.
+                      Create comprehensive checklists for medical procedures.
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <Badge variant="secondary">
