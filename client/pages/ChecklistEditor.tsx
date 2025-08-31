@@ -178,9 +178,6 @@ export default function ChecklistEditor() {
               </div>
             </div>
             <div className="flex items-center space-x-2">
-              <Badge variant="outline" className="bg-success/10 text-success border-success/20">
-                {Math.round(overallProgress)}% Complete
-              </Badge>
               <Button variant="outline" size="sm">
                 <Download className="h-4 w-4 mr-1" />
                 Export
