@@ -144,28 +144,6 @@ export default function Index() {
             </CardContent>
           </Card>
         </div>
-
-        {/* Quick Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-          <Card>
-            <CardContent className="p-6 text-center">
-              <div className="text-2xl font-bold text-primary mb-1">150+</div>
-              <div className="text-sm text-muted-foreground">Training Modules</div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-6 text-center">
-              <div className="text-2xl font-bold text-accent mb-1">95%</div>
-              <div className="text-sm text-muted-foreground">Success Rate</div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-6 text-center">
-              <div className="text-2xl font-bold text-success mb-1">24/7</div>
-              <div className="text-sm text-muted-foreground">Access Available</div>
-            </CardContent>
-          </Card>
-        </div>
       </main>
     </div>
   );
