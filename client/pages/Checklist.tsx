@@ -106,11 +106,11 @@ export default function Checklist() {
   const generateSurgicalSections = () => [
     {
       id: 'equipment',
-      title: 'Surgical Equipment',
+      title: 'Equipment',
       iconName: 'Package',
       color: 'text-primary',
       bgColor: 'bg-primary/10',
-      description: 'Sterile instruments and surgical supplies',
+      description: 'Required tools & supplies',
       items: [
         'Sterile surgical gowns and gloves',
         'Scalpel and surgical blades',
@@ -123,11 +123,11 @@ export default function Checklist() {
     },
     {
       id: 'pre-procedure',
-      title: 'Pre-Operative Preparation',
+      title: 'Pre-Procedure',
       iconName: 'Clipboard',
       color: 'text-accent',
       bgColor: 'bg-accent/10',
-      description: 'Patient preparation and safety verification',
+      description: 'Safety checks & preparation',
       items: [
         'Verify patient identity and surgical site',
         'Confirm informed consent',
@@ -140,11 +140,11 @@ export default function Checklist() {
     },
     {
       id: 'steps',
-      title: 'Surgical Procedure',
+      title: 'Steps',
       iconName: 'PlayCircle',
       color: 'text-warning',
       bgColor: 'bg-warning/10',
-      description: 'Main surgical intervention steps',
+      description: 'Main procedure execution',
       items: [
         'Make initial incision',
         'Achieve hemostasis',
@@ -157,11 +157,11 @@ export default function Checklist() {
     },
     {
       id: 'post-procedure',
-      title: 'Post-Operative Care',
+      title: 'Post-Procedure',
       iconName: 'FileCheck',
       color: 'text-success',
       bgColor: 'bg-success/10',
-      description: 'Recovery and documentation',
+      description: 'Cleanup & documentation',
       items: [
         'Apply sterile dressing',
         'Monitor vital signs',
