@@ -22,10 +22,10 @@ export default function ChecklistOutline() {
   const navigate = useNavigate();
   const { source, filename, functionalCategory, targetAudience } = location.state || {};
 
-  // Sample checklist data based on input
+  // Sample checklist data based on input (serializable data only)
   const checklistData = {
-    title: source === 'upload' 
-      ? `Checklist from ${filename}` 
+    title: source === 'upload'
+      ? `Checklist from ${filename}`
       : `${functionalCategory} Checklist`,
     description: source === 'upload'
       ? `Generated from uploaded document: ${filename}`
@@ -34,7 +34,7 @@ export default function ChecklistOutline() {
       {
         id: 'equipment',
         title: 'Equipment',
-        icon: Package,
+        iconName: 'Package',
         color: 'text-primary',
         bgColor: 'bg-primary/10',
         description: 'Required tools, instruments, and supplies',
@@ -44,7 +44,7 @@ export default function ChecklistOutline() {
       {
         id: 'pre-procedure',
         title: 'Pre-Procedure',
-        icon: Clipboard,
+        iconName: 'Clipboard',
         color: 'text-accent',
         bgColor: 'bg-accent/10',
         description: 'Preparation steps and safety checks',
@@ -54,7 +54,7 @@ export default function ChecklistOutline() {
       {
         id: 'steps',
         title: 'Procedure Steps',
-        icon: PlayCircle,
+        iconName: 'PlayCircle',
         color: 'text-warning',
         bgColor: 'bg-warning/10',
         description: 'Main procedure execution steps',
@@ -64,7 +64,7 @@ export default function ChecklistOutline() {
       {
         id: 'post-procedure',
         title: 'Post-Procedure',
-        icon: FileCheck,
+        iconName: 'FileCheck',
         color: 'text-success',
         bgColor: 'bg-success/10',
         description: 'Cleanup, documentation, and follow-up',
@@ -72,6 +72,17 @@ export default function ChecklistOutline() {
         estimatedTime: '8 min'
       }
     ]
+  };
+
+  // Map to get the actual icon components for display
+  const getIconComponent = (iconName: string) => {
+    switch (iconName) {
+      case 'Package': return Package;
+      case 'Clipboard': return Clipboard;
+      case 'PlayCircle': return PlayCircle;
+      case 'FileCheck': return FileCheck;
+      default: return Package;
+    }
   };
 
   const totalItems = checklistData.sections.reduce((sum, section) => sum + section.itemCount, 0);
