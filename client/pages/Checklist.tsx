@@ -674,15 +674,16 @@ export default function Checklist() {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-muted/30 border-dashed">
+                <Card className="bg-gradient-to-r from-primary/5 via-accent/5 to-success/5 border-dashed border-primary/20">
                   <CardContent className="p-6">
-                    <div className="flex items-start space-x-3">
-                      <Eye className="h-5 w-5 text-primary mt-1" />
-                      <div className="space-y-2">
-                        <h3 className="font-medium">Ready for Interactive Use</h3>
+                    <div className="flex items-center space-x-4">
+                      <div className="bg-primary/10 text-primary p-3 rounded-xl">
+                        <Eye className="h-5 w-5" />
+                      </div>
+                      <div className="flex-1 space-y-1">
+                        <h3 className="font-semibold">Ready for Interactive Use</h3>
                         <p className="text-sm text-muted-foreground">
-                          Your checklist includes step-by-step instructions, progress tracking, 
-                          and interactive elements. Click below to start using it.
+                          Step-by-step instructions with progress tracking and multimedia support
                         </p>
                       </div>
                     </div>
