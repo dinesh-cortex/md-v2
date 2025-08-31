@@ -246,11 +246,11 @@ export default function Checklist() {
   const generateWoundCareSections = () => [
     {
       id: 'equipment',
-      title: 'Wound Care Supplies',
+      title: 'Equipment',
       iconName: 'Package',
       color: 'text-primary',
       bgColor: 'bg-primary/10',
-      description: 'Sterile wound care materials',
+      description: 'Sterile supplies & dressings',
       items: [
         'Sterile gloves',
         'Normal saline solution',
@@ -263,11 +263,11 @@ export default function Checklist() {
     },
     {
       id: 'pre-procedure',
-      title: 'Wound Assessment',
+      title: 'Pre-Procedure',
       iconName: 'Clipboard',
       color: 'text-accent',
       bgColor: 'bg-accent/10',
-      description: 'Evaluation and preparation',
+      description: 'Assessment & patient prep',
       items: [
         'Assess wound size and depth',
         'Evaluate wound drainage',
@@ -280,11 +280,11 @@ export default function Checklist() {
     },
     {
       id: 'steps',
-      title: 'Wound Care Procedure',
+      title: 'Steps',
       iconName: 'PlayCircle',
       color: 'text-warning',
       bgColor: 'bg-warning/10',
-      description: 'Cleaning and dressing application',
+      description: 'Wound cleaning & dressing',
       items: [
         'Perform hand hygiene',
         'Remove old dressing carefully',
@@ -297,11 +297,11 @@ export default function Checklist() {
     },
     {
       id: 'post-procedure',
-      title: 'Documentation & Follow-up',
+      title: 'Post-Procedure',
       iconName: 'FileCheck',
       color: 'text-success',
       bgColor: 'bg-success/10',
-      description: 'Care documentation and instructions',
+      description: 'Documentation & follow-up',
       items: [
         'Document wound appearance',
         'Record dressing change',
