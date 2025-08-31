@@ -140,9 +140,7 @@ export default function SkillTraining() {
                 <CardContent>
                   <div className="space-y-4">
                     <p className="text-muted-foreground">
-                      Engage in realistic practice scenarios designed to build muscle memory 
-                      and confidence. Practice procedures in a safe, controlled environment 
-                      with instant feedback.
+                      Create realistic practice scenarios with instant feedback.
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <Badge variant="secondary">
